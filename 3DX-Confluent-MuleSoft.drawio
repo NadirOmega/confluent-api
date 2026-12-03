@@ -1,0 +1,153 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="26.0.0">
+  <diagram name="1 - Acquisition 3DX" id="0">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" page="1" pageWidth="1200" pageHeight="800">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Étape 1 — Acquisition des événements 3DX" style="text;html=1;align=left;verticalAlign=middle;fontSize=23;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="20" width="1100" height="45" />
+        </mxCell>
+        <mxCell id="z1" value="Environnement 3DX" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=12;dashed=1;fillColor=#f5f5f5;strokeColor=#999999;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="100" width="210" height="220" />
+        </mxCell>
+        <mxCell id="z2" value="AWS privé — Zone 6" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=12;dashed=1;fillColor=#f5f5f5;strokeColor=#999999;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="470" y="100" width="310" height="220" />
+        </mxCell>
+        <mxCell id="z3" value="Zone extérieure 13" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=12;dashed=1;fillColor=#f5f5f5;strokeColor=#999999;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="900" y="100" width="230" height="220" />
+        </mxCell>
+        <mxCell id="rabbit" value="3DX&lt;br&gt;&lt;b&gt;Queue RabbitMQ&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="55" y="180" width="160" height="65" />
+        </mxCell>
+        <mxCell id="proxy" value="Proxy Groupe" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="280" y="180" width="140" height="65" />
+        </mxCell>
+        <mxCell id="eks" value="EKS" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=8;fillColor=#ffffff;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="490" y="140" width="270" height="160" />
+        </mxCell>
+        <mxCell id="connect" value="&lt;b&gt;Kafka Connect&lt;/b&gt;&lt;br&gt;RabbitMQ Source Connector&lt;br&gt;SMT : filtrage / transformation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="510" y="180" width="230" height="90" />
+        </mxCell>
+        <mxCell id="kafka" value="&lt;b&gt;Confluent Kafka&lt;/b&gt;&lt;br&gt;Topic de destination" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="925" y="180" width="180" height="65" />
+        </mxCell>
+        <mxCell id="e1" value="Événements" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=12;strokeColor=#2563eb;exitX=1;exitY=0.75;entryX=0;entryY=0.75;" edge="1" parent="1" source="rabbit" target="proxy">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" value="Événements" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=12;strokeColor=#2563eb;exitX=1;exitY=0.75;entryX=0;entryY=0.75;" edge="1" parent="1" source="proxy" target="connect">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" value="Publication Kafka" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=12;strokeColor=#2563eb;exitX=1;exitY=0.75;entryX=0;entryY=0.75;" edge="1" parent="1" source="connect" target="kafka">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" value="FOF 1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=12;dashed=1;strokeColor=#666666;exitX=0;exitY=0.25;entryX=1;entryY=0.25;" edge="1" parent="1" source="connect" target="proxy">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e5" value="AMQP(S)" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=12;dashed=1;strokeColor=#666666;exitX=0;exitY=0.25;entryX=1;entryY=0.25;" edge="1" parent="1" source="proxy" target="rabbit">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="note" value="Bleu : sens des événements. Pointillés gris : initiation de connexion.&lt;br&gt;FOF 1 : Kafka Connect AWS vers Proxy Groupe. Connectivité Kafka et compatibilité AMQP(S) à valider." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="355" width="1100" height="80" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="2A - Direct" id="1">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" page="1" pageWidth="1200" pageHeight="800">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Étape 2 — Consommation Kafka : connexion directe" style="text;html=1;align=left;verticalAlign=middle;fontSize=23;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="20" width="1100" height="45" />
+        </mxCell>
+        <mxCell id="z1" value="Zone extérieure 13" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=12;dashed=1;fillColor=#f5f5f5;strokeColor=#999999;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="100" width="230" height="220" />
+        </mxCell>
+        <mxCell id="kafka" value="&lt;b&gt;Confluent Kafka&lt;/b&gt;&lt;br&gt;Topic" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="55" y="180" width="180" height="65" />
+        </mxCell>
+        <mxCell id="z2" value="AWS — emplacement VPCE à confirmer" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=12;dashed=1;fillColor=#f5f5f5;strokeColor=#999999;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="300" y="100" width="260" height="220" />
+        </mxCell>
+        <mxCell id="vpce" value="&lt;b&gt;VPCE Confluent&lt;/b&gt;&lt;br&gt;Security Group DIGIT" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="325" y="180" width="210" height="65" />
+        </mxCell>
+        <mxCell id="z3" value="On-premise" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=12;dashed=1;fillColor=#f5f5f5;strokeColor=#999999;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="620" y="100" width="230" height="220" />
+        </mxCell>
+        <mxCell id="mule" value="&lt;b&gt;MuleSoft on-premise&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="645" y="180" width="180" height="65" />
+        </mxCell>
+        <mxCell id="e1" value="Événements" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=12;strokeColor=#2563eb;exitX=1;exitY=0.75;entryX=0;entryY=0.75;" edge="1" parent="1" source="kafka" target="vpce">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" value="Événements" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=12;strokeColor=#2563eb;exitX=1;exitY=0.75;entryX=0;entryY=0.75;" edge="1" parent="1" source="vpce" target="mule">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" value="FOF 2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=12;dashed=1;strokeColor=#666666;exitX=0;exitY=0.25;entryX=1;entryY=0.25;" edge="1" parent="1" source="mule" target="vpce">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" value="Kafka" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=12;dashed=1;strokeColor=#666666;exitX=0;exitY=0.25;entryX=1;entryY=0.25;" edge="1" parent="1" source="vpce" target="kafka">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="note" value="Direct Connect : routage à tester. DNS : /etc/hosts pour le test, DNS pérenne pour la production.&lt;br&gt;FOF 2 et autorisation du Security Group VPCE à coordonner avec DIGIT." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="355" width="1100" height="80" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="2B - Rebond AWS" id="2">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" page="1" pageWidth="1200" pageHeight="800">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Étape 2 — Consommation Kafka : relais MuleSoft AWS" style="text;html=1;align=left;verticalAlign=middle;fontSize=23;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="20" width="1100" height="45" />
+        </mxCell>
+        <mxCell id="z1" value="Zone extérieure 13" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=12;dashed=1;fillColor=#f5f5f5;strokeColor=#999999;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="100" width="230" height="220" />
+        </mxCell>
+        <mxCell id="kafka" value="&lt;b&gt;Confluent Kafka&lt;/b&gt;&lt;br&gt;Topic" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="55" y="180" width="180" height="65" />
+        </mxCell>
+        <mxCell id="z2" value="AWS — emplacement VPCE à confirmer" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=12;dashed=1;fillColor=#f5f5f5;strokeColor=#999999;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="300" y="100" width="260" height="220" />
+        </mxCell>
+        <mxCell id="vpce" value="&lt;b&gt;VPCE Confluent&lt;/b&gt;&lt;br&gt;Security Group DIGIT" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="325" y="180" width="210" height="65" />
+        </mxCell>
+        <mxCell id="z3" value="AWS — MuleSoft" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=12;dashed=1;fillColor=#f5f5f5;strokeColor=#999999;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="620" y="100" width="230" height="220" />
+        </mxCell>
+        <mxCell id="mule" value="&lt;b&gt;MuleSoft AWS&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="645" y="180" width="180" height="65" />
+        </mxCell>
+        <mxCell id="e1" value="Événements" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=12;strokeColor=#2563eb;exitX=1;exitY=0.75;entryX=0;entryY=0.75;" edge="1" parent="1" source="kafka" target="vpce">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" value="Événements" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=12;strokeColor=#2563eb;exitX=1;exitY=0.75;entryX=0;entryY=0.75;" edge="1" parent="1" source="vpce" target="mule">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" value="FOF 2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=12;dashed=1;strokeColor=#666666;exitX=0;exitY=0.25;entryX=1;entryY=0.25;" edge="1" parent="1" source="mule" target="vpce">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" value="Kafka" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=12;dashed=1;strokeColor=#666666;exitX=0;exitY=0.25;entryX=1;entryY=0.25;" edge="1" parent="1" source="vpce" target="kafka">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="z4" value="On-premise" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=12;dashed=1;fillColor=#f5f5f5;strokeColor=#999999;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="900" y="100" width="230" height="220" />
+        </mxCell>
+        <mxCell id="on" value="&lt;b&gt;MuleSoft on-premise&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="925" y="180" width="180" height="65" />
+        </mxCell>
+        <mxCell id="e5" value="Relais à définir" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=12;strokeColor=#2563eb;exitX=1;exitY=0.75;entryX=0;entryY=0.75;" edge="1" parent="1" source="mule" target="on">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="note" value="Route 53 : résolution DNS des endpoints et brokers Confluent. Relais AWS → on-premise : protocole et flux à confirmer.&lt;br&gt;FOF 2 et autorisation du Security Group VPCE à coordonner avec DIGIT." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="355" width="1100" height="80" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
